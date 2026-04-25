@@ -1,0 +1,1761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0b1f1c" />
+<title>Frankly — Should I buy this house?</title>
+<style>
+  :root {
+    --bg: #f6f3ec;
+    --bg-card: #ffffff;
+    --ink: #0b1f1c;
+    --ink-soft: #3b4a47;
+    --ink-mute: #6b7773;
+    --rule: #e6e2d8;
+    --accent: #1f6b4a;
+    --accent-deep: #0f4d34;
+    --warn: #b8761f;
+    --warn-bg: #fdf3e0;
+    --bad: #a8301d;
+    --bad-bg: #fbe8e3;
+    --good: #1f6b4a;
+    --good-bg: #e6f1ea;
+    --shadow: 0 1px 2px rgba(11,31,28,.04), 0 8px 24px rgba(11,31,28,.06);
+    --radius: 14px;
+    --radius-sm: 10px;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: ui-serif, "Iowan Old Style", "Apple Garamond", Georgia, "Times New Roman", serif;
+    font-size: 17px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  main {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 28px 20px 80px;
+  }
+
+  header.brand {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 36px;
+  }
+  .logo {
+    font-family: ui-serif, Georgia, serif;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .logo::after {
+    content: ".";
+    color: var(--accent);
+  }
+  .brand-note {
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 12px;
+    color: var(--ink-mute);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .hero h1 {
+    font-size: 38px;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin: 0 0 12px;
+    font-weight: 500;
+  }
+  .hero p {
+    color: var(--ink-soft);
+    margin: 0 0 28px;
+    font-size: 18px;
+  }
+
+  /* Form */
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+  fieldset {
+    border: none;
+    padding: 18px 18px 6px;
+    margin: 0;
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+  legend {
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    padding: 0 8px;
+    margin-left: -8px;
+  }
+
+  .row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .row:last-child { border-bottom: none; }
+  .row label {
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 14px;
+    color: var(--ink-soft);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .row label .hint {
+    font-size: 12px;
+    color: var(--ink-mute);
+    font-weight: 400;
+  }
+  .input-wrap {
+    display: flex;
+    align-items: center;
+    background: transparent;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-sm);
+    transition: border-color 0.15s;
+    position: relative;
+  }
+  .input-wrap:focus-within {
+    border-color: var(--accent);
+  }
+  .input-wrap .prefix,
+  .input-wrap .suffix {
+    color: var(--ink-mute);
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 15px;
+    padding: 0 10px;
+  }
+  input[type="number"], input[type="text"], textarea {
+    width: 100%;
+    border: none;
+    background: transparent;
+    padding: 12px 10px;
+    font-size: 17px;
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    outline: none;
+    -moz-appearance: textfield;
+  }
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  textarea {
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+    min-height: 80px;
+    resize: vertical;
+    font-size: 16px;
+    line-height: 1.45;
+  }
+  textarea:focus { outline: none; border-color: var(--accent); }
+
+  .input-wrap.select-wrap {
+    padding-right: 36px;
+  }
+  .input-wrap.select-wrap::after {
+    content: "";
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid var(--ink-mute);
+    border-bottom: 2px solid var(--ink-mute);
+    transform: translateY(-70%) rotate(45deg);
+    pointer-events: none;
+  }
+  select {
+    width: 100%;
+    border: none;
+    background: transparent;
+    padding: 12px 10px;
+    font-size: 17px;
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    cursor: pointer;
+  }
+  .advisor-blurb {
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 13px;
+    color: var(--ink-mute);
+    line-height: 1.5;
+    margin: 8px 2px 4px;
+  }
+
+  details.advanced {
+    margin-top: 6px;
+  }
+  details.advanced summary {
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 13px;
+    color: var(--accent);
+    cursor: pointer;
+    padding: 8px 0;
+    list-style: none;
+    user-select: none;
+  }
+  details.advanced summary::-webkit-details-marker { display: none; }
+  details.advanced summary::before {
+    content: "+ ";
+    font-weight: 600;
+  }
+  details.advanced[open] summary::before {
+    content: "− ";
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px 0 14px;
+  }
+  .chip {
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 13px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--rule);
+    background: var(--bg-card);
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .chip:hover { border-color: var(--ink-mute); }
+  .chip[aria-pressed="true"] {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+  }
+
+  button.primary {
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    background: var(--ink);
+    color: white;
+    padding: 16px 24px;
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: transform 0.1s, background 0.15s;
+    width: 100%;
+    letter-spacing: -0.005em;
+  }
+  button.primary:hover { background: var(--accent-deep); }
+  button.primary:active { transform: scale(0.99); }
+
+  button.ghost {
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 14px;
+    background: transparent;
+    color: var(--ink-soft);
+    padding: 10px 14px;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  button.ghost:hover { border-color: var(--ink-mute); color: var(--ink); }
+
+  /* Results */
+  #results { margin-top: 36px; }
+  #results[hidden] { display: none; }
+
+  .verdict {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    box-shadow: var(--shadow);
+    border-left: 5px solid var(--accent);
+    margin-bottom: 22px;
+  }
+  .verdict.green { border-left-color: var(--good); }
+  .verdict.yellow { border-left-color: var(--warn); }
+  .verdict.red { border-left-color: var(--bad); }
+
+  .verdict-tag {
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .verdict-tag .voice {
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+  }
+  .verdict h2 {
+    font-size: 28px;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin: 0 0 12px;
+    font-weight: 500;
+  }
+  .verdict h2 .pill {
+    display: inline-block;
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-right: 8px;
+    letter-spacing: 0.04em;
+    vertical-align: middle;
+    text-transform: uppercase;
+  }
+  .verdict.green .pill { background: var(--good-bg); color: var(--good); }
+  .verdict.yellow .pill { background: var(--warn-bg); color: var(--warn); }
+  .verdict.red .pill { background: var(--bad-bg); color: var(--bad); }
+  .verdict-body {
+    color: var(--ink-soft);
+    font-size: 17px;
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  .stat-strip {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--rule);
+    margin-top: 22px;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+  }
+  .stat {
+    background: var(--bg-card);
+    padding: 12px 14px;
+  }
+  .stat-label {
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--ink-mute);
+    text-transform: uppercase;
+  }
+  .stat-value {
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-top: 3px;
+    letter-spacing: -0.01em;
+  }
+  .stat-sub {
+    font-size: 12px;
+    color: var(--ink-mute);
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    margin-top: 2px;
+  }
+  .stat-value.warn { color: var(--warn); }
+  .stat-value.bad { color: var(--bad); }
+
+  .card {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .card h3 {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    margin: 0 0 14px;
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  .card p {
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--ink);
+    margin: 0 0 10px;
+  }
+  .card p:last-child { margin-bottom: 0; }
+  .card p .num {
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .card .key-line {
+    border-left: 3px solid var(--accent);
+    padding-left: 14px;
+    margin: 4px 0 14px;
+  }
+
+  .scenarios {
+    margin-top: 8px;
+    margin-bottom: 22px;
+  }
+  .scenarios h3 {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    padding: 0 4px;
+    margin-bottom: 14px;
+  }
+  .scenario-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .scenario {
+    background: var(--bg-card);
+    border-radius: var(--radius-sm);
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+    border: 2px solid transparent;
+    position: relative;
+  }
+  .scenario.recommended {
+    border-color: var(--accent);
+  }
+  .scenario.recommended::after {
+    content: "Frankly's pick";
+    position: absolute;
+    top: -10px;
+    right: 14px;
+    background: var(--accent);
+    color: white;
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .scenario-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .scenario-name {
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .scenario-price {
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+  .scenario-meta {
+    display: flex;
+    gap: 14px;
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 13px;
+    color: var(--ink-soft);
+    flex-wrap: wrap;
+  }
+  .dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 5px;
+    vertical-align: middle;
+    transform: translateY(-1px);
+  }
+  .dot.green { background: var(--good); }
+  .dot.yellow { background: var(--warn); }
+  .dot.red { background: var(--bad); }
+
+  .actions {
+    display: flex;
+    gap: 10px;
+    margin: 24px 0 18px;
+  }
+  .actions button { flex: 1; }
+
+  .feedback {
+    text-align: center;
+    padding: 18px;
+    color: var(--ink-mute);
+    font-size: 14px;
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  .feedback button {
+    background: transparent;
+    border: 1px solid var(--rule);
+    color: var(--ink-soft);
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin: 0 4px;
+    cursor: pointer;
+    font-size: 14px;
+  }
+  .feedback button:hover { border-color: var(--ink-mute); }
+  .feedback .thanks { color: var(--accent); font-style: italic; }
+
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--ink);
+    color: white;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 14px;
+    opacity: 0;
+    transition: all 0.25s;
+    pointer-events: none;
+    z-index: 100;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  footer {
+    text-align: center;
+    padding: 32px 20px 0;
+    color: var(--ink-mute);
+    font-size: 12px;
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.6;
+  }
+
+  @media (min-width: 640px) {
+    main { padding: 48px 32px 80px; }
+    .hero h1 { font-size: 46px; }
+    .stat-strip { grid-template-columns: repeat(4, 1fr); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header class="brand">
+    <div class="logo">Frankly</div>
+    <div class="brand-note">A second opinion</div>
+  </header>
+
+  <section class="hero">
+    <h1>Should I buy this house?</h1>
+    <p>Tell Frankly the basics. We'll tell you straight — not just whether the bank will say yes, but whether you should.</p>
+  </section>
+
+  <form id="form" autocomplete="off" novalidate>
+
+    <fieldset>
+      <legend>Advisor style</legend>
+      <div class="row" style="border:none;">
+        <label for="advisorStyle">Pick the voice you want
+          <span class="hint">changes tone &amp; focus</span>
+        </label>
+        <div class="input-wrap select-wrap">
+          <select id="advisorStyle">
+            <option value="balanced">Balanced Advisor</option>
+            <option value="debt-free">Debt-Free Discipline</option>
+            <option value="wealth-builder">Wealth Builder</option>
+            <option value="brutal">Brutal Reality Check</option>
+          </select>
+        </div>
+        <p class="advisor-blurb" id="advisorBlurb"></p>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>You</legend>
+
+      <div class="row">
+        <label for="grossMonthly">Household monthly income (before tax)
+          <span class="hint">gross</span>
+        </label>
+        <div class="input-wrap">
+          <span class="prefix">$</span>
+          <input type="number" id="grossMonthly" inputmode="numeric" placeholder="9,000" required />
+        </div>
+      </div>
+
+      <div class="row">
+        <label for="expenses">Monthly expenses (excluding housing)
+          <span class="hint">food, transport, life</span>
+        </label>
+        <div class="input-wrap">
+          <span class="prefix">$</span>
+          <input type="number" id="expenses" inputmode="numeric" placeholder="3,200" required />
+        </div>
+      </div>
+
+      <div class="row">
+        <label for="debts">Monthly debt payments
+          <span class="hint">cards, car, student loans</span>
+        </label>
+        <div class="input-wrap">
+          <span class="prefix">$</span>
+          <input type="number" id="debts" inputmode="numeric" placeholder="0" />
+        </div>
+      </div>
+
+      <div class="row">
+        <label for="liquidCash">Cash you could touch today
+          <span class="hint">savings, not retirement</span>
+        </label>
+        <div class="input-wrap">
+          <span class="prefix">$</span>
+          <input type="number" id="liquidCash" inputmode="numeric" placeholder="80,000" required />
+        </div>
+      </div>
+
+      <div class="row">
+        <label for="monthlySavings">What you save each month right now
+          <span class="hint">retirement + cash, optional</span>
+        </label>
+        <div class="input-wrap">
+          <span class="prefix">$</span>
+          <input type="number" id="monthlySavings" inputmode="numeric" placeholder="1,200" />
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>The house</legend>
+
+      <div class="row">
+        <label for="homePrice">Asking price</label>
+        <div class="input-wrap">
+          <span class="prefix">$</span>
+          <input type="number" id="homePrice" inputmode="numeric" placeholder="525,000" required />
+        </div>
+      </div>
+
+      <div class="row">
+        <label for="downPayment">Down payment</label>
+        <div class="input-wrap">
+          <span class="prefix">$</span>
+          <input type="number" id="downPayment" inputmode="numeric" placeholder="60,000" required />
+        </div>
+      </div>
+
+      <div class="row">
+        <label for="rate">Mortgage rate
+          <span class="hint">today's average ~6.8%</span>
+        </label>
+        <div class="input-wrap">
+          <input type="number" id="rate" inputmode="decimal" step="0.01" placeholder="6.75" required />
+          <span class="suffix">%</span>
+        </div>
+      </div>
+
+      <details class="advanced">
+        <summary>Add property tax, insurance, HOA</summary>
+
+        <div class="row">
+          <label for="propTax">Property tax rate
+            <span class="hint">% of home value, yearly</span>
+          </label>
+          <div class="input-wrap">
+            <input type="number" id="propTax" inputmode="decimal" step="0.01" placeholder="1.1" />
+            <span class="suffix">%</span>
+          </div>
+        </div>
+
+        <div class="row">
+          <label for="insurance">Home insurance / year</label>
+          <div class="input-wrap">
+            <span class="prefix">$</span>
+            <input type="number" id="insurance" inputmode="numeric" placeholder="1,800" />
+          </div>
+        </div>
+
+        <div class="row">
+          <label for="hoa">HOA / month</label>
+          <div class="input-wrap">
+            <span class="prefix">$</span>
+            <input type="number" id="hoa" inputmode="numeric" placeholder="0" />
+          </div>
+        </div>
+
+        <div class="row">
+          <label for="term">Loan length</label>
+          <div class="input-wrap">
+            <input type="number" id="term" inputmode="numeric" placeholder="30" />
+            <span class="suffix">years</span>
+          </div>
+        </div>
+      </details>
+    </fieldset>
+
+    <fieldset>
+      <legend>What else should we know?</legend>
+      <div class="row" style="border:none;">
+        <div class="chips" id="chips" role="group" aria-label="Quick context">
+          <button type="button" class="chip" data-chip="first-home">First home</button>
+          <button type="button" class="chip" data-chip="kids-soon">Kids on the way</button>
+          <button type="button" class="chip" data-chip="have-kids">Have kids</button>
+          <button type="button" class="chip" data-chip="single-income">Single income</button>
+          <button type="button" class="chip" data-chip="job-shaky">Job feels shaky</button>
+          <button type="button" class="chip" data-chip="long-stay">Stay 10+ years</button>
+          <button type="button" class="chip" data-chip="retire-early">Want to retire early</button>
+        </div>
+        <textarea id="context" placeholder="Anything else? &quot;Bonus is half my pay.&quot; &quot;We're getting married next year.&quot; &quot;I hate my commute.&quot;"></textarea>
+      </div>
+    </fieldset>
+
+    <button type="submit" class="primary">Get Frankly's take</button>
+  </form>
+
+  <section id="results" hidden aria-live="polite">
+    <div class="verdict" id="verdict">
+      <div class="verdict-tag">
+        <span>Frankly's take</span>
+        <span class="voice" id="verdictVoice"></span>
+      </div>
+      <h2 id="verdictHeadline"></h2>
+      <p class="verdict-body" id="verdictBody"></p>
+      <div class="stat-strip" id="statStrip"></div>
+    </div>
+
+    <div class="card" id="cardLife">
+      <h3>What this means for your life</h3>
+      <div id="lifeBody"></div>
+    </div>
+
+    <div class="card" id="cardCost">
+      <h3>What this decision costs you</h3>
+      <div id="costBody"></div>
+    </div>
+
+    <div class="card" id="cardBreaks">
+      <h3>What breaks first</h3>
+      <div id="breaksBody"></div>
+    </div>
+
+    <div class="card" id="cardLong">
+      <h3>Long-term impact</h3>
+      <div id="longBody"></div>
+    </div>
+
+    <div class="scenarios">
+      <h3>Three price points</h3>
+      <div class="scenario-grid" id="scenarioGrid"></div>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="ghost" id="copyBtn">Copy result</button>
+      <button type="button" class="ghost" id="shareBtn">Share link</button>
+    </div>
+
+    <div class="feedback" id="feedback">
+      <span id="feedbackPrompt">Was this helpful?</span>
+      <span id="feedbackButtons">
+        <button type="button" data-fb="yes">Yes</button>
+        <button type="button" data-fb="no">No</button>
+      </span>
+    </div>
+  </section>
+
+  <footer>
+    Frankly is a judgment tool, not a financial advisor.<br />
+    Numbers are estimates. Decisions are yours.
+  </footer>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function() {
+  'use strict';
+
+  // ---------- helpers ----------
+  const $ = (id) => document.getElementById(id);
+  const fmt = (n) => {
+    if (!isFinite(n)) return '—';
+    const sign = n < 0 ? '−' : '';
+    const abs = Math.abs(Math.round(n));
+    return sign + '$' + abs.toLocaleString('en-US');
+  };
+  const fmtPct = (n, d = 0) => (n * 100).toFixed(d) + '%';
+  const num = (id) => parseFloat($(id).value) || 0;
+
+  // ---------- mortgage math ----------
+  function monthlyPI(principal, annualRate, years) {
+    const r = annualRate / 100 / 12;
+    const n = years * 12;
+    if (r === 0) return principal / n;
+    return principal * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+  }
+
+  function interestOverPeriod(principal, annualRate, termYears, projectionYears) {
+    const r = annualRate / 100 / 12;
+    const pi = monthlyPI(principal, annualRate, termYears);
+    let bal = principal;
+    let totalInt = 0;
+    const months = Math.min(projectionYears * 12, termYears * 12);
+    for (let i = 0; i < months; i++) {
+      const interest = bal * r;
+      totalInt += interest;
+      bal -= (pi - interest);
+    }
+    return { totalInterest: totalInt, balance: bal };
+  }
+
+  function fvOfSavings(monthly, annualReturn, years) {
+    const r = annualReturn / 12;
+    const n = years * 12;
+    if (r === 0) return monthly * n;
+    return monthly * ((Math.pow(1 + r, n) - 1) / r);
+  }
+
+  // ---------- scenario computation ----------
+  function computeScenario(inputs, priceMultiplier) {
+    const price = inputs.homePrice * priceMultiplier;
+    // hold the down payment fraction constant across scenarios
+    const downPct = inputs.homePrice > 0 ? inputs.downPayment / inputs.homePrice : 0.2;
+    const downPayment = Math.round(price * downPct);
+    const loan = Math.max(0, price - downPayment);
+
+    const pi = monthlyPI(loan, inputs.rate, inputs.term);
+    const tax = (price * (inputs.propTax / 100)) / 12;
+    const ins = inputs.insurance / 12;
+    const hoa = inputs.hoa;
+    const maint = (price * 0.01) / 12; // 1% rule
+    const pmi = price > 0 && (downPayment / price) < 0.2 ? (loan * 0.0055) / 12 : 0;
+
+    const totalMonthly = pi + tax + ins + hoa + maint + pmi;
+
+    // estimate take-home: ~75% of gross is a reasonable national average
+    const takeHome = inputs.grossMonthly * 0.75;
+    const remainingAfter = takeHome - totalMonthly - inputs.expenses - inputs.debts;
+    const newSavingsCapacity = Math.max(0, remainingAfter);
+    const savingsImpact = inputs.monthlySavings - newSavingsCapacity;
+
+    const closingCosts = price * 0.03;
+    const cashAfterDown = inputs.liquidCash - downPayment - closingCosts;
+    const baselineMonthlyOutflow = totalMonthly + inputs.expenses + inputs.debts;
+    const emergencyMonths = baselineMonthlyOutflow > 0
+      ? cashAfterDown / baselineMonthlyOutflow
+      : 0;
+
+    const frontDTI = inputs.grossMonthly > 0 ? totalMonthly / inputs.grossMonthly : 0;
+    const backDTI = inputs.grossMonthly > 0 ? (totalMonthly + inputs.debts) / inputs.grossMonthly : 0;
+
+    // risk score
+    let score = 0;
+    const flags = [];
+    if (frontDTI > 0.36) { score += 3; flags.push('housing-too-high'); }
+    else if (frontDTI > 0.28) { score += 1; flags.push('housing-tight'); }
+    if (backDTI > 0.43) { score += 3; flags.push('total-debt-high'); }
+    else if (backDTI > 0.36) { score += 1; flags.push('total-debt-tight'); }
+    if (cashAfterDown < 0) { score += 6; flags.push('cant-afford-down'); }
+    else if (emergencyMonths < 1) { score += 4; flags.push('no-emergency'); }
+    else if (emergencyMonths < 3) { score += 2; flags.push('thin-emergency'); }
+    else if (emergencyMonths < 6) { score += 1; flags.push('ok-emergency'); }
+    if (remainingAfter < 0) { score += 5; flags.push('cashflow-negative'); }
+    if (inputs.monthlySavings > 0 && savingsImpact > inputs.monthlySavings * 0.5) {
+      score += 1; flags.push('savings-cut-deep');
+    }
+
+    let risk = 'green';
+    if (score >= 6) risk = 'red';
+    else if (score >= 2) risk = 'yellow';
+
+    return {
+      price, downPayment, loan, totalMonthly,
+      pi, tax, ins, hoa, maint, pmi,
+      takeHome, remainingAfter, newSavingsCapacity, savingsImpact,
+      closingCosts, cashAfterDown, emergencyMonths,
+      frontDTI, backDTI, risk, score, flags
+    };
+  }
+
+  // ---------- advisor voices ----------
+  // Each advisor produces tone-specific copy for the same numeric scenario.
+  // Math never changes — only the framing, priorities, and recommendation logic.
+
+  const ADVISORS = {
+    'balanced': {
+      label: 'Balanced Advisor',
+      blurb: 'Calm and moderate. Weighs tradeoffs and gives a practical recommendation without taking sides.',
+
+      headline(s, ctx) {
+        if (s.risk === 'red') {
+          if (s.flags.includes('cant-afford-down')) return "Don't. The down payment alone breaks you.";
+          if (s.flags.includes('cashflow-negative')) return "Don't. You can't cover the monthly nut.";
+          return "Don't buy this house.";
+        }
+        if (s.risk === 'yellow') {
+          if (s.flags.includes('thin-emergency') || s.flags.includes('no-emergency'))
+            return "You can buy it. But you'll be one bad month from trouble.";
+          if (s.flags.includes('housing-tight') || s.flags.includes('total-debt-tight'))
+            return "Technically yes. But it's tighter than it should be.";
+          return "Borderline. Read carefully before you sign.";
+        }
+        if (ctx.has('long-stay')) return "Yes — and you're set up well for it.";
+        return "Yes. You can afford this house.";
+      },
+
+      body(s, ctx, inputs) {
+        const lines = [];
+        if (s.risk === 'red') {
+          if (s.flags.includes('cant-afford-down')) {
+            lines.push(`After the ${fmt(s.downPayment)} down payment and roughly ${fmt(s.closingCosts)} in closing costs, you'd be ${fmt(Math.abs(s.cashAfterDown))} in the hole before move-in day.`);
+          }
+          if (s.flags.includes('cashflow-negative')) {
+            lines.push(`Total monthly cost — ${fmt(s.totalMonthly)} — leaves you ${fmt(Math.abs(s.remainingAfter))} short every month after expenses and debts. That's not a tight budget. That's a hole.`);
+          }
+          if (s.flags.includes('housing-too-high') && !s.flags.includes('cashflow-negative')) {
+            lines.push(`Housing alone would eat ${fmtPct(s.frontDTI)} of gross income. The standard line is 28%. You'd be living lender-broke.`);
+          }
+          if (s.flags.includes('no-emergency')) {
+            lines.push(`After closing you'd have less than a month of expenses in the bank. A water heater, a slow month at work, anything — and you're carrying it on a credit card.`);
+          }
+          lines.push(`Frankly's read: walk. The math isn't close.`);
+        } else if (s.risk === 'yellow') {
+          if (s.flags.includes('thin-emergency')) {
+            lines.push(`You can cover the monthly cost. But after closing you'd have about ${s.emergencyMonths.toFixed(1)} months of expenses left — below the 3–6 months Frankly looks for.`);
+          } else if (s.flags.includes('ok-emergency')) {
+            lines.push(`You'd land with around ${s.emergencyMonths.toFixed(1)} months of cushion — workable, but not comfortable.`);
+          }
+          if (s.flags.includes('housing-tight')) {
+            lines.push(`Housing would take ${fmtPct(s.frontDTI)} of gross. That's above the 28% comfort line — every month will feel a little tight.`);
+          }
+          if (s.flags.includes('savings-cut-deep') && inputs.monthlySavings > 0) {
+            lines.push(`Your monthly savings drop from ${fmt(inputs.monthlySavings)} to about ${fmt(s.newSavingsCapacity)}. That's the price you're paying — quietly, in your future.`);
+          }
+          lines.push(`If nothing breaks, you'll be fine. If something breaks, you'll feel it.`);
+        } else {
+          lines.push(`The total monthly cost is ${fmt(s.totalMonthly)} — about ${fmtPct(s.frontDTI)} of gross income, comfortably under the 28% line.`);
+          lines.push(`You'd land with roughly ${s.emergencyMonths.toFixed(1)} months of expenses in the bank, and still save around ${fmt(s.newSavingsCapacity)} a month.`);
+          if (ctx.has('kids-soon') || ctx.has('single-income') || ctx.has('job-shaky')) {
+            lines.push(`Given what you mentioned, the cushion matters more than the price tag. You have one. Good.`);
+          } else {
+            lines.push(`This isn't a stretch. It's a reasonable purchase.`);
+          }
+        }
+        return lines.join(' ');
+      },
+
+      life(s, ctx, inputs) {
+        const out = [];
+        const cashLeft = s.remainingAfter;
+        if (cashLeft < 0) {
+          out.push(`<p>Day to day, this house leaves you <span class="num">${fmt(Math.abs(cashLeft))} short</span> every month. There is no version of this where it works without taking on debt or cutting deep.</p>`);
+        } else if (cashLeft < 500) {
+          out.push(`<p>After housing, expenses, and debt, you'd have about <span class="num">${fmt(cashLeft)}</span> left over each month for savings, fun, or surprises. That's not much room.</p>`);
+          out.push(`<p>Eating out, vacations, the next car repair — these go from "decisions" to "stressors."</p>`);
+        } else if (s.savingsImpact > 0 && inputs.monthlySavings > 0) {
+          out.push(`<p>You're saving <span class="num">${fmt(inputs.monthlySavings)}</span> a month right now. With this house, that drops to roughly <span class="num">${fmt(s.newSavingsCapacity)}</span>.</p>`);
+          if (s.savingsImpact > inputs.monthlySavings * 0.5) {
+            out.push(`<p>That's not a haircut. That's losing more than half your monthly savings rate.</p>`);
+          } else {
+            out.push(`<p>Doable, but you're shifting future-you's money into the house.</p>`);
+          }
+        } else {
+          out.push(`<p>You'd still have around <span class="num">${fmt(cashLeft)}</span> a month after the basics. Real flexibility — for emergencies, fun, or paying down the mortgage faster.</p>`);
+        }
+        if (ctx.has('kids-soon')) {
+          out.push(`<p>Kids change the math. Childcare alone runs $1,000–$2,500 a month in most cities. Frankly recommends keeping more slack than this gives you.</p>`);
+        }
+        if (ctx.has('single-income')) {
+          out.push(`<p>On one income, every dollar of monthly cost is twice as load-bearing. Keep that in mind.</p>`);
+        }
+        if (ctx.has('job-shaky') && s.risk !== 'green') {
+          out.push(`<p>If your job is shaky, this isn't the house. The cushion isn't there for a layoff.</p>`);
+        }
+        return out.join('');
+      },
+
+      cost(s, inputs) {
+        const out = [];
+        const tenYr = interestOverPeriod(s.loan, inputs.rate, inputs.term, 10);
+        const lifeInt = interestOverPeriod(s.loan, inputs.rate, inputs.term, inputs.term);
+        out.push(`<p>The down payment plus closing costs is <span class="num">${fmt(s.downPayment + s.closingCosts)}</span> out the door on day one.</p>`);
+        out.push(`<div class="key-line"><p>If that <span class="num">${fmt(s.downPayment)}</span> sat in an index fund returning 7% for 10 years instead, it would be worth roughly <span class="num">${fmt(s.downPayment * Math.pow(1.07, 10))}</span>. That's the opportunity cost of buying.</p></div>`);
+        out.push(`<p>Over the next 10 years, you'll pay about <span class="num">${fmt(tenYr.totalInterest)}</span> in interest alone — money that doesn't build equity.</p>`);
+        out.push(`<p>Over the full <span class="num">${inputs.term}-year</span> loan, total interest is roughly <span class="num">${fmt(lifeInt.totalInterest)}</span>. The house effectively costs <span class="num">${fmt(s.price + lifeInt.totalInterest)}</span> all-in.</p>`);
+        return out.join('');
+      },
+
+      breaks(s, ctx, inputs) {
+        const candidates = [];
+        if (s.flags.includes('cant-afford-down')) {
+          candidates.push({ p: 100, t: `<p><strong>The closing.</strong> You don't have enough cash to make it to move-in day. This is the first thing that breaks — before anything else can.</p>` });
+        }
+        if (s.flags.includes('cashflow-negative')) {
+          candidates.push({ p: 95, t: `<p><strong>Your cash flow.</strong> You're underwater monthly from day one. Credit cards become the buffer, then they become the problem.</p>` });
+        }
+        if (s.flags.includes('no-emergency') || s.flags.includes('thin-emergency')) {
+          candidates.push({ p: 80, t: `<p><strong>The first emergency.</strong> A new HVAC ($8k), a totaled car, a slow month at work — and you're financing it. Houses don't just have a mortgage. They have surprises.</p>` });
+        }
+        if (s.flags.includes('savings-cut-deep')) {
+          candidates.push({ p: 60, t: `<p><strong>Retirement.</strong> The squeeze isn't loud. It's the ${fmt(s.savingsImpact)} a month that quietly stops going to your future. Run that out 20 years and it's a real number.</p>` });
+        }
+        if (s.flags.includes('housing-tight') || s.flags.includes('housing-too-high')) {
+          candidates.push({ p: 50, t: `<p><strong>Your patience.</strong> Living at ${fmtPct(s.frontDTI)} housing-to-income works on a spreadsheet. In real life it's saying no to dinner out, the trip, the upgrade. People don't budget that way for long.</p>` });
+        }
+        if (ctx.has('kids-soon')) {
+          candidates.push({ p: 70, t: `<p><strong>The first kid.</strong> Daycare, parental leave gaps, the bigger car — these costs aren't in the mortgage calculator. Whatever cushion you have now is what absorbs them.</p>` });
+        }
+        if (ctx.has('single-income') && s.risk !== 'green') {
+          candidates.push({ p: 65, t: `<p><strong>A job loss.</strong> One income means one point of failure. With the cushion this house leaves you, you'd have ${s.emergencyMonths.toFixed(1)} months — that's the runway between problem and panic.</p>` });
+        }
+        if (candidates.length === 0) {
+          candidates.push({ p: 0, t: `<p>Honestly? Nothing obvious. Your DTI is healthy, your emergency fund stays intact, and your savings rate barely moves. The risk is mostly the unknown — a job change, the housing market, a roof.</p><p>Keep the cushion. Don't stretch into the next big purchase right away.</p>` });
+        }
+        candidates.sort((a, b) => b.p - a.p);
+        return candidates.slice(0, 2).map(c => c.t).join('');
+      },
+
+      pickRecommendation(target, conservative, stretch) {
+        if (stretch.risk === 'green') return 'stretch';
+        if (target.risk === 'green') return 'target';
+        if (conservative.risk === 'green') return 'conservative';
+        if (target.risk === 'yellow') return 'target';
+        if (conservative.risk === 'yellow') return 'conservative';
+        return 'conservative';
+      }
+    },
+
+    'debt-free': {
+      label: 'Debt-Free Discipline',
+      blurb: 'Conservative. Treats debt as the enemy. Prioritizes margin, emergency fund, and aggressive payoff over square footage.',
+
+      headline(s, ctx, inputs) {
+        if (s.risk === 'red') {
+          if (s.flags.includes('cant-afford-down')) return "Walk. The down payment alone wipes you out.";
+          if (s.flags.includes('cashflow-negative')) return "Walk. You can't cover this without going further into debt.";
+          return "Walk. This payment is a 30-year debt sentence.";
+        }
+        if (s.risk === 'yellow') {
+          if (s.flags.includes('thin-emergency') || s.flags.includes('no-emergency'))
+            return "Don't. One bad month and the lender owns you.";
+          if (s.flags.includes('housing-tight') || s.flags.includes('total-debt-tight'))
+            return "Tighten up first. Pay off debt and build margin before buying.";
+          return "Borderline. Discipline says wait.";
+        }
+        if (inputs.debts > 0 || ctx.has('job-shaky')) return "Yes — only if you stay aggressive on every other dollar.";
+        return "Yes. The payment is sustainable. Keep your margin sacred.";
+      },
+
+      body(s, ctx, inputs) {
+        const lines = [];
+        if (s.risk === 'red') {
+          if (s.flags.includes('cant-afford-down')) {
+            lines.push(`The down payment plus closing — ${fmt(s.downPayment + s.closingCosts)} — wipes you out before you even own a doorknob.`);
+          }
+          if (s.flags.includes('cashflow-negative')) {
+            lines.push(`At ${fmt(s.totalMonthly)} a month, you're ${fmt(Math.abs(s.remainingAfter))} short every single month. That gap doesn't disappear — it gets paid with credit cards. That's how you go backwards.`);
+          }
+          if (s.flags.includes('housing-too-high') && !s.flags.includes('cashflow-negative')) {
+            lines.push(`Housing alone would eat ${fmtPct(s.frontDTI)} of gross. The discipline line is 25% of take-home. You'd be working for the bank.`);
+          }
+          if (s.flags.includes('no-emergency')) {
+            lines.push(`No real emergency fund after closing. Owning a house with no cushion is how good people end up in collections.`);
+          }
+          lines.push(`Houses don't make you wealthy — margin does. Walk away. Build a real cushion. Come back.`);
+        } else if (s.risk === 'yellow') {
+          if (s.flags.includes('thin-emergency') || s.flags.includes('no-emergency')) {
+            lines.push(`You'd land with about ${s.emergencyMonths.toFixed(1)} months of expenses in the bank. That isn't margin — that's a tightrope.`);
+          }
+          if (s.flags.includes('housing-tight')) {
+            lines.push(`Housing at ${fmtPct(s.frontDTI)} of gross is above the discipline line. Every month will feel like a fight.`);
+          }
+          if (inputs.debts > 0) {
+            lines.push(`You're still carrying ${fmt(inputs.debts)} a month in debt. That's the first thing to kill — not add a mortgage on top.`);
+          }
+          lines.push(`Frankly's discipline says: build a 6-month emergency fund, kill consumer debt, then revisit. The house will still be there.`);
+        } else {
+          lines.push(`Housing is ${fmtPct(s.frontDTI)} of gross — under the discipline line, with around ${s.emergencyMonths.toFixed(1)} months of expenses still in the bank.`);
+          if (inputs.debts > 0) {
+            lines.push(`You're not debt-free yet. The math works only if you stay aggressive on every other balance.`);
+          } else {
+            lines.push(`No consumer debt and a real cushion. This is exactly the moment to buy — not a moment sooner.`);
+          }
+          lines.push(`Pay extra principal whenever you can. The fastest path to wealth is owning the roof outright.`);
+        }
+        return lines.join(' ');
+      },
+
+      life(s, ctx, inputs) {
+        const out = [];
+        const cashLeft = s.remainingAfter;
+        if (cashLeft < 0) {
+          out.push(`<p>Day to day, this house leaves you <span class="num">${fmt(Math.abs(cashLeft))} short</span> every month. There's no discipline that survives that gap. The card comes out, and the discipline ends.</p>`);
+        } else if (cashLeft < 500) {
+          out.push(`<p>After housing, expenses, and debt, you'd have <span class="num">${fmt(cashLeft)}</span> a month. That isn't margin — it's a single missed paycheck away from a problem.</p>`);
+          out.push(`<p>Discipline runs on slack. Without it, every surprise becomes a balance.</p>`);
+        } else if (s.savingsImpact > 0 && inputs.monthlySavings > 0) {
+          out.push(`<p>You save <span class="num">${fmt(inputs.monthlySavings)}</span> a month today. With this house, that drops to <span class="num">${fmt(s.newSavingsCapacity)}</span>.</p>`);
+          if (s.savingsImpact > inputs.monthlySavings * 0.5) {
+            out.push(`<p>That's discipline cut in half. The house just took your wealth-building plan and put it on a 30-year delay.</p>`);
+          } else {
+            out.push(`<p>Manageable — if you redirect what's left into extra principal, not new spending.</p>`);
+          }
+        } else {
+          out.push(`<p>You'd still have <span class="num">${fmt(cashLeft)}</span> a month after the basics. Throw it at the principal. Pay this off in 15 years instead of 30 and you keep a six-figure stack the bank would otherwise take.</p>`);
+        }
+        if (ctx.has('kids-soon')) {
+          out.push(`<p>Kids are an income event. Childcare runs $1,000–$2,500 a month. The cushion you have now is the cushion you'll have for them.</p>`);
+        }
+        if (ctx.has('single-income')) {
+          out.push(`<p>One income means one point of failure. The discipline answer is bigger margin, not bigger payment.</p>`);
+        }
+        if (ctx.has('job-shaky') && s.risk !== 'green') {
+          out.push(`<p>If the job is shaky, the answer is no. You don't sign a 30-year mortgage on top of an unstable paycheck.</p>`);
+        }
+        return out.join('');
+      },
+
+      cost(s, inputs) {
+        const out = [];
+        const tenYr = interestOverPeriod(s.loan, inputs.rate, inputs.term, 10);
+        const lifeInt = interestOverPeriod(s.loan, inputs.rate, inputs.term, inputs.term);
+        const fifteenInt = interestOverPeriod(s.loan, inputs.rate, 15, 15);
+        out.push(`<p>Day-one cost: <span class="num">${fmt(s.downPayment + s.closingCosts)}</span> in cash. That isn't an investment — it's the entry fee.</p>`);
+        out.push(`<div class="key-line"><p>Over the next 10 years, you'll hand the bank <span class="num">${fmt(tenYr.totalInterest)}</span> in interest. That's pure cost — not equity, not appreciation. Rent paid to the lender.</p></div>`);
+        out.push(`<p>Across the full <span class="num">${inputs.term}-year</span> loan, interest totals <span class="num">${fmt(lifeInt.totalInterest)}</span>. The house effectively costs <span class="num">${fmt(s.price + lifeInt.totalInterest)}</span>.</p>`);
+        out.push(`<p>Run a 15-year instead and lifetime interest drops to about <span class="num">${fmt(fifteenInt.totalInterest)}</span>. That's the discipline tax: pay faster, keep more of your own money.</p>`);
+        return out.join('');
+      },
+
+      breaks(s, ctx, inputs) {
+        const candidates = [];
+        if (s.flags.includes('cant-afford-down')) {
+          candidates.push({ p: 100, t: `<p><strong>The closing.</strong> You don't have the cash. Forcing this means borrowing the down payment — and that's how people walk into a house already underwater.</p>` });
+        }
+        if (s.flags.includes('cashflow-negative')) {
+          candidates.push({ p: 95, t: `<p><strong>Your discipline.</strong> Negative cash flow on day one means the credit card becomes the buffer. Once the cards open up, the discipline is over.</p>` });
+        }
+        if (s.flags.includes('no-emergency') || s.flags.includes('thin-emergency')) {
+          candidates.push({ p: 85, t: `<p><strong>The cushion.</strong> Houses break — water heaters, roofs, HVAC. Without 3–6 months of expenses, the next surprise gets financed. That's how you slide back into debt.</p>` });
+        }
+        if (inputs.debts > 0) {
+          candidates.push({ p: 75, t: `<p><strong>Your payoff plan.</strong> You're still paying ${fmt(inputs.debts)}/mo in debt. The mortgage doesn't reduce that — it competes with it. Whichever loses, the other wins.</p>` });
+        }
+        if (s.flags.includes('savings-cut-deep')) {
+          candidates.push({ p: 60, t: `<p><strong>Wealth-building.</strong> The ${fmt(s.savingsImpact)}/mo that used to compound for you now compounds for the bank. Twenty years of that is a six-figure mistake.</p>` });
+        }
+        if (s.flags.includes('housing-tight') || s.flags.includes('housing-too-high')) {
+          candidates.push({ p: 50, t: `<p><strong>The discipline line.</strong> Housing at ${fmtPct(s.frontDTI)} of gross is above where margin lives. People don't out-budget bad math — they break under it.</p>` });
+        }
+        if (candidates.length === 0) {
+          candidates.push({ p: 0, t: `<p>If you stay disciplined? Nothing obvious. Your DTI is healthy, your emergency fund holds, and your savings rate barely moves.</p><p>The risk is the house becoming permission to relax. Don't let it. Same intensity on debt, same margin on everything else.</p>` });
+        }
+        candidates.sort((a, b) => b.p - a.p);
+        return candidates.slice(0, 2).map(c => c.t).join('');
+      },
+
+      pickRecommendation(target, conservative, stretch) {
+        // Discipline never recommends stretching — defaults toward smaller.
+        if (target.risk === 'green' && conservative.risk === 'green') return 'conservative';
+        if (target.risk === 'green') return 'target';
+        if (conservative.risk === 'green') return 'conservative';
+        if (conservative.risk === 'yellow') return 'conservative';
+        if (target.risk === 'yellow') return 'conservative';
+        return 'conservative';
+      }
+    },
+
+    'wealth-builder': {
+      label: 'Wealth Builder',
+      blurb: 'Structured and rules-based. Anchors on savings rate, investing pipeline, and long-term compounding.',
+
+      headline(s, ctx) {
+        if (s.risk === 'red') {
+          if (s.flags.includes('cant-afford-down')) return "No. Forcing this would gut the assets that build your wealth.";
+          if (s.flags.includes('cashflow-negative')) return "No. There's no margin left to invest — and that's the engine.";
+          return "No. This house breaks the savings rate that compounds.";
+        }
+        if (s.risk === 'yellow') {
+          if (s.flags.includes('savings-cut-deep')) return "Affordable, but it cuts your wealth-building roughly in half.";
+          if (s.flags.includes('thin-emergency') || s.flags.includes('no-emergency'))
+            return "Workable — if you rebuild the emergency fund and keep investing.";
+          return "Workable. Don't let your savings rate drop below 15%.";
+        }
+        if (ctx.has('retire-early')) return "Yes. The math works and your retire-early plan stays intact.";
+        return "Yes. The numbers work and your investing engine keeps running.";
+      },
+
+      body(s, ctx, inputs) {
+        const lines = [];
+        const grossSavingsRate = inputs.grossMonthly > 0 ? s.newSavingsCapacity / inputs.grossMonthly : 0;
+        if (s.risk === 'red') {
+          if (s.flags.includes('cant-afford-down')) {
+            lines.push(`Down payment + closing of ${fmt(s.downPayment + s.closingCosts)} would leave you ${fmt(Math.abs(s.cashAfterDown))} negative. You can't compound from a negative starting balance.`);
+          }
+          if (s.flags.includes('cashflow-negative')) {
+            lines.push(`${fmt(s.totalMonthly)} in monthly housing leaves you ${fmt(Math.abs(s.remainingAfter))} short. Forget investing — you'd be financing groceries.`);
+          }
+          if (s.flags.includes('housing-too-high')) {
+            lines.push(`Housing at ${fmtPct(s.frontDTI)} of gross crowds out the savings rate. Every percentage point above 28% is a percentage point not going into the market.`);
+          }
+          lines.push(`Wealth is built by investing 15–25% of gross consistently. This house breaks that math.`);
+        } else if (s.risk === 'yellow') {
+          if (s.flags.includes('savings-cut-deep') && inputs.monthlySavings > 0) {
+            lines.push(`You save ${fmt(inputs.monthlySavings)}/mo today. With this house, that drops to about ${fmt(s.newSavingsCapacity)}/mo — roughly ${fmtPct(grossSavingsRate)} of gross. Below the wealth-building line.`);
+          }
+          if (s.flags.includes('thin-emergency')) {
+            lines.push(`You'd hold ${s.emergencyMonths.toFixed(1)} months of expenses after closing. Rebuild to 6 months before increasing investing contributions.`);
+          }
+          if (s.flags.includes('housing-tight')) {
+            lines.push(`Housing at ${fmtPct(s.frontDTI)} of gross is workable, but it pressures the long-term plan.`);
+          }
+          lines.push(`The rule: keep saving 15–25% of gross. If you can hit that with this house, fine. If not, scale down.`);
+        } else {
+          lines.push(`Total monthly is ${fmt(s.totalMonthly)} — about ${fmtPct(s.frontDTI)} of gross. You'd still save around ${fmt(s.newSavingsCapacity)}/mo, roughly ${fmtPct(grossSavingsRate)} of gross.`);
+          lines.push(`Emergency fund stays at ${s.emergencyMonths.toFixed(1)} months. Investing pipeline stays full.`);
+          if (ctx.has('retire-early')) {
+            lines.push(`Your retire-early plan survives this. That's the real test, and you pass it.`);
+          } else {
+            lines.push(`The house doesn't compound — your portfolio does. Keep contributions automatic and don't let lifestyle expand into the new payment.`);
+          }
+        }
+        return lines.join(' ');
+      },
+
+      life(s, ctx, inputs) {
+        const out = [];
+        const cashLeft = s.remainingAfter;
+        const grossSavingsRate = inputs.grossMonthly > 0 ? s.newSavingsCapacity / inputs.grossMonthly : 0;
+        if (cashLeft < 0) {
+          out.push(`<p>You'd be <span class="num">${fmt(Math.abs(cashLeft))} short</span> every month. You can't invest a deficit. The compounding stops the day you sign.</p>`);
+        } else if (cashLeft < 500) {
+          out.push(`<p>You'd have <span class="num">${fmt(cashLeft)}</span>/mo left after the basics. There's no investing room there — and no buffer for the surprise.</p>`);
+        } else if (s.savingsImpact > 0 && inputs.monthlySavings > 0) {
+          const oldRate = inputs.grossMonthly > 0 ? inputs.monthlySavings / inputs.grossMonthly : 0;
+          out.push(`<p>You save <span class="num">${fmt(inputs.monthlySavings)}</span> a month right now — about ${fmtPct(oldRate)} of gross. With this house, that drops to <span class="num">${fmt(s.newSavingsCapacity)}</span> — about ${fmtPct(grossSavingsRate)}.</p>`);
+          if (grossSavingsRate < 0.15) {
+            out.push(`<p>Below 15% is below the wealth-building line. The compounding math gets a lot worse than a few percentage points suggests.</p>`);
+          } else {
+            out.push(`<p>Still in the wealth-building zone. The trick is keeping it automated — every dollar that hits checking finds a way to disappear.</p>`);
+          }
+        } else {
+          out.push(`<p>You'd keep around <span class="num">${fmt(cashLeft)}</span>/mo after the basics. Direct it: index funds, retirement match, taxable brokerage. The house shouldn't be your whole portfolio.</p>`);
+        }
+        if (ctx.has('retire-early')) {
+          out.push(`<p>Retire-early math is brutal: every dollar of monthly fixed cost needs roughly $300 of portfolio to fund it. Pick housing knowing that.</p>`);
+        }
+        if (ctx.has('kids-soon')) {
+          out.push(`<p>529s, bigger health plans, childcare — these all compete with retirement contributions. The bigger the mortgage, the harder that competition.</p>`);
+        }
+        return out.join('');
+      },
+
+      cost(s, inputs) {
+        const out = [];
+        const tenYr = interestOverPeriod(s.loan, inputs.rate, inputs.term, 10);
+        const lifeInt = interestOverPeriod(s.loan, inputs.rate, inputs.term, inputs.term);
+        const downAt7 = s.downPayment * Math.pow(1.07, 10);
+        const downAt7Long = s.downPayment * Math.pow(1.07, 30);
+        out.push(`<p>The down payment is <span class="num">${fmt(s.downPayment)}</span> in cash you'll never invest. At a 7% real return over 10 years, that money would be worth <span class="num">${fmt(downAt7)}</span>. Over 30 years: <span class="num">${fmt(downAt7Long)}</span>.</p>`);
+        out.push(`<div class="key-line"><p>That's the wealth-builder's tradeoff. You're swapping a liquid asset that compounds for an illiquid one that mostly tracks inflation.</p></div>`);
+        out.push(`<p>You'll pay roughly <span class="num">${fmt(tenYr.totalInterest)}</span> in interest over 10 years and <span class="num">${fmt(lifeInt.totalInterest)}</span> over the full ${inputs.term} years. None of that goes into your portfolio.</p>`);
+        out.push(`<p>Buy the house for the life it gives you. Don't buy expecting it to outperform a diversified portfolio — historically, it doesn't.</p>`);
+        return out.join('');
+      },
+
+      breaks(s, ctx, inputs) {
+        const candidates = [];
+        if (s.flags.includes('cant-afford-down')) {
+          candidates.push({ p: 100, t: `<p><strong>The starting balance.</strong> You'd close out cash-negative. There's no compounding on what you don't have.</p>` });
+        }
+        if (s.flags.includes('cashflow-negative')) {
+          candidates.push({ p: 95, t: `<p><strong>Investing contributions.</strong> They go to zero before they go anywhere else. Once they stop, they're hard to restart.</p>` });
+        }
+        if (s.flags.includes('savings-cut-deep')) {
+          const longRunLoss = s.savingsImpact * 12 * ((Math.pow(1.07, 30) - 1) / 0.07);
+          candidates.push({ p: 85, t: `<p><strong>Your savings rate.</strong> The hidden cost: ${fmt(s.savingsImpact)}/mo not compounding. Over 30 years at 7%, that's roughly ${fmt(longRunLoss)} you won't have.</p>` });
+        }
+        if (s.flags.includes('thin-emergency') || s.flags.includes('no-emergency')) {
+          candidates.push({ p: 70, t: `<p><strong>The emergency fund.</strong> Without 6 months of cash, the next surprise gets paid by liquidating investments at the worst possible time. Sequence-of-returns risk in real life.</p>` });
+        }
+        if (s.flags.includes('housing-tight') || s.flags.includes('housing-too-high')) {
+          candidates.push({ p: 55, t: `<p><strong>Lifestyle inflation.</strong> Housing at ${fmtPct(s.frontDTI)} of gross compresses everything else. Investing contributions are usually first to feel it.</p>` });
+        }
+        if (ctx.has('retire-early')) {
+          candidates.push({ p: 60, t: `<p><strong>Retire-early math.</strong> Higher fixed costs mean a bigger portfolio needed to support the withdrawal rate. Every $1,000/mo of housing is roughly $300k of FIRE number.</p>` });
+        }
+        if (candidates.length === 0) {
+          candidates.push({ p: 0, t: `<p>Honestly? Nothing obvious breaks. Your savings rate stays healthy, your DTI is reasonable, and you keep a real emergency fund.</p><p>The risk is mental: don't let "we own a house now" become permission to dial back contributions or take on new debt.</p>` });
+        }
+        candidates.sort((a, b) => b.p - a.p);
+        return candidates.slice(0, 2).map(c => c.t).join('');
+      },
+
+      pickRecommendation(target, conservative, stretch) {
+        // Wealth Builder: protect the savings rate. Won't push into stretch.
+        if (target.risk === 'green') return 'target';
+        if (conservative.risk === 'green') return 'conservative';
+        if (target.risk === 'yellow' && !target.flags.includes('savings-cut-deep')) return 'target';
+        if (conservative.risk === 'yellow') return 'conservative';
+        return 'conservative';
+      }
+    },
+
+    'brutal': {
+      label: 'Brutal Reality Check',
+      blurb: 'Blunt and accountability-focused. Calls out optimistic assumptions, lifestyle creep, and weak margin. Honest, not insulting.',
+
+      headline(s, ctx) {
+        if (s.risk === 'red') {
+          if (s.flags.includes('cant-afford-down')) return "No. You can't even afford to walk through the front door.";
+          if (s.flags.includes('cashflow-negative')) return "No. You're underwater before you unpack.";
+          return "No. This house is a fantasy you can't fund.";
+        }
+        if (s.risk === 'yellow') {
+          if (s.flags.includes('thin-emergency') || s.flags.includes('no-emergency'))
+            return "Sure — if you're feeling brave. Most people aren't as brave as they think.";
+          if (s.flags.includes('savings-cut-deep'))
+            return "Technically yes. You're robbing future-you to pay present-you's mortgage.";
+          if (s.flags.includes('housing-tight'))
+            return "On paper, yes. In real life, you'll be cutting corners you didn't plan to.";
+          return "Borderline. Don't kid yourself that next year will be easier.";
+        }
+        return "Yes. Now don't celebrate by buying everything else you've been holding back on.";
+      },
+
+      body(s, ctx, inputs) {
+        const lines = [];
+        if (s.risk === 'red') {
+          if (s.flags.includes('cant-afford-down')) {
+            lines.push(`${fmt(s.downPayment + s.closingCosts)} on day one against ${fmt(inputs.liquidCash)} in the bank. You'd close out ${fmt(Math.abs(s.cashAfterDown))} in the red. That's not a stretch — it's a math problem.`);
+          }
+          if (s.flags.includes('cashflow-negative')) {
+            lines.push(`${fmt(s.totalMonthly)} a month in housing means you're ${fmt(Math.abs(s.remainingAfter))} short every single month. The "we'll cut back" plan is hopium. You'll keep doing exactly what you're doing — just with a tighter wallet and a louder mortgage.`);
+          }
+          if (s.flags.includes('housing-too-high')) {
+            lines.push(`${fmtPct(s.frontDTI)} of gross going to housing. The bank says yes because the bank gets paid either way. You'd be the one losing.`);
+          }
+          if (s.flags.includes('no-emergency')) {
+            lines.push(`Less than a month of expenses left after closing. The first thing that goes wrong — and something always does — gets paid with credit.`);
+          }
+          lines.push(`This is a no. Math doesn't lie even when the realtor does.`);
+        } else if (s.risk === 'yellow') {
+          if (s.flags.includes('thin-emergency')) {
+            lines.push(`${s.emergencyMonths.toFixed(1)} months of cushion. That sounds like a buffer. It isn't — not when houses generate surprise bills the way these do.`);
+          }
+          if (s.flags.includes('housing-tight')) {
+            lines.push(`Housing at ${fmtPct(s.frontDTI)} of gross. People always say "we'll be careful." Most aren't. The data on this is ugly.`);
+          }
+          if (s.flags.includes('savings-cut-deep') && inputs.monthlySavings > 0) {
+            lines.push(`Your savings drop from ${fmt(inputs.monthlySavings)} to ${fmt(s.newSavingsCapacity)}. That's not tightening. That's quietly handing your future to the bank.`);
+          }
+          lines.push(`The plan to "make it work" is the most dangerous plan there is. It depends on optimism, and optimism doesn't pay mortgages.`);
+        } else {
+          lines.push(`The math actually works. ${fmt(s.totalMonthly)}/mo, ${fmtPct(s.frontDTI)} of gross, ${s.emergencyMonths.toFixed(1)} months of cushion. Fine.`);
+          lines.push(`Now the warning: the house already costs more than you think. New furniture, lawn equipment, the upgraded everything-else. Lifestyle creep doesn't ask permission.`);
+          lines.push(`You can buy this house. Don't let buying it become the start of stretching the rest.`);
+        }
+        return lines.join(' ');
+      },
+
+      life(s, ctx, inputs) {
+        const out = [];
+        const cashLeft = s.remainingAfter;
+        if (cashLeft < 0) {
+          out.push(`<p>You'd be <span class="num">${fmt(Math.abs(cashLeft))}</span> in the red every month. The realtor calls that "creative financing." Frankly calls it slow-motion delinquency.</p>`);
+        } else if (cashLeft < 500) {
+          out.push(`<p>About <span class="num">${fmt(cashLeft)}</span>/mo left over. That's lunch money, not life. One bad week and the credit card gets opened "just this once."</p>`);
+        } else if (s.savingsImpact > 0 && inputs.monthlySavings > 0) {
+          out.push(`<p>You say you save <span class="num">${fmt(inputs.monthlySavings)}</span>/mo. With this house, the math says <span class="num">${fmt(s.newSavingsCapacity)}</span>. In reality? Probably less. Whatever's left after housing is what gets eaten first when life happens.</p>`);
+          if (s.savingsImpact > inputs.monthlySavings * 0.5) {
+            out.push(`<p>That's not a haircut. That's a lobotomy on your wealth-building.</p>`);
+          }
+        } else {
+          out.push(`<p>You'd have around <span class="num">${fmt(cashLeft)}</span>/mo after the basics. That's real margin — if you actually save it. Most people don't.</p>`);
+        }
+        out.push(`<p>The hidden tax on a house: appliances die, the roof leaks, property taxes go up, the lawn becomes a hobby. None of that's in the mortgage payment.</p>`);
+        if (ctx.has('kids-soon')) {
+          out.push(`<p>Kids cost more than the calculator says. Daycare, missed days at work, the bigger car. Whatever cushion you have now is what absorbs them — and what they don't absorb, the credit card does.</p>`);
+        }
+        if (ctx.has('job-shaky')) {
+          out.push(`<p>You said the job feels shaky. That's the only data point that matters. Jobs that feel shaky usually are.</p>`);
+        }
+        return out.join('');
+      },
+
+      cost(s, inputs) {
+        const out = [];
+        const tenYr = interestOverPeriod(s.loan, inputs.rate, inputs.term, 10);
+        const lifeInt = interestOverPeriod(s.loan, inputs.rate, inputs.term, inputs.term);
+        out.push(`<p><span class="num">${fmt(s.downPayment + s.closingCosts)}</span> out the door before you turn the lights on. That's college, a Tesla, or a freedom fund — gone the day you sign.</p>`);
+        out.push(`<div class="key-line"><p>If that <span class="num">${fmt(s.downPayment)}</span> just sat in an index fund for 10 years, it'd be roughly <span class="num">${fmt(s.downPayment * Math.pow(1.07, 10))}</span>. That's the cost of buying — and nobody puts it in the brochure.</p></div>`);
+        out.push(`<p>You'll pay <span class="num">${fmt(tenYr.totalInterest)}</span> in interest over the next 10 years. Over the full <span class="num">${inputs.term} years</span>: <span class="num">${fmt(lifeInt.totalInterest)}</span>.</p>`);
+        out.push(`<p>And the "houses always go up" line? After taxes, insurance, maintenance, and selling costs, the real return is closer to inflation than the headline says. Buy because you want to live there. Don't buy expecting a windfall.</p>`);
+        return out.join('');
+      },
+
+      breaks(s, ctx, inputs) {
+        const candidates = [];
+        if (s.flags.includes('cant-afford-down')) {
+          candidates.push({ p: 100, t: `<p><strong>The closing.</strong> You don't have the money. Pretending you do is how people end up borrowing from family at the worst possible moment.</p>` });
+        }
+        if (s.flags.includes('cashflow-negative')) {
+          candidates.push({ p: 95, t: `<p><strong>Your honesty.</strong> Negative cash flow means a credit card opens "just for emergencies." Six months later, the balance is real. A year later, the minimum payment is too.</p>` });
+        }
+        if (s.flags.includes('no-emergency') || s.flags.includes('thin-emergency')) {
+          candidates.push({ p: 80, t: `<p><strong>The first surprise.</strong> Roof, transmission, ER visit. Houses generate surprises. Without ${s.emergencyMonths < 1 ? 'any' : 'enough'} cushion, you finance them — and that's the start of the slide.</p>` });
+        }
+        if (s.flags.includes('savings-cut-deep')) {
+          candidates.push({ p: 70, t: `<p><strong>Your retirement.</strong> The ${fmt(s.savingsImpact)}/mo you stop saving is invisible. For ten years it doesn't feel like anything. Then it feels like a lot.</p>` });
+        }
+        if (s.flags.includes('housing-tight') || s.flags.includes('housing-too-high')) {
+          candidates.push({ p: 55, t: `<p><strong>Lifestyle.</strong> Living at ${fmtPct(s.frontDTI)} of gross to housing means saying no to dinner, the trip, the upgrade — every month. People don't actually live that way for long. They cheat with debt.</p>` });
+        }
+        if (ctx.has('kids-soon')) {
+          candidates.push({ p: 75, t: `<p><strong>Daycare math.</strong> $1,500–$2,500/mo per kid in most cities. The mortgage doesn't make room for that. Something else has to — and it usually isn't pretty.</p>` });
+        }
+        if (candidates.length === 0) {
+          candidates.push({ p: 0, t: `<p>You're in the rare group where the math actually works. Don't ruin it.</p><p>The thing that breaks isn't the budget — it's restraint. New house, new car. New house, new furniture. New house, new everything. Stay paranoid.</p>` });
+        }
+        candidates.sort((a, b) => b.p - a.p);
+        return candidates.slice(0, 2).map(c => c.t).join('');
+      },
+
+      pickRecommendation(target, conservative, stretch) {
+        // Brutal: skeptical of optimism. Never recommends stretch. Leans conservative when it's an option.
+        if (conservative.risk === 'green') return 'conservative';
+        if (target.risk === 'green') return 'target';
+        if (target.risk === 'yellow' && conservative.risk === 'yellow') return 'conservative';
+        return 'conservative';
+      }
+    }
+  };
+
+  function getAdvisor(key) {
+    return ADVISORS[key] || ADVISORS.balanced;
+  }
+
+  // ---------- shared long-term section ----------
+  function longText(s, inputs) {
+    const apprRate = 0.03;
+    const tenYrAppr = s.price * Math.pow(1 + apprRate, 10) - s.price;
+    const tenYr = interestOverPeriod(s.loan, inputs.rate, inputs.term, 10);
+    const equityFromPaydown = s.loan - tenYr.balance;
+    const totalEquity = s.downPayment + equityFromPaydown + tenYrAppr;
+
+    // alt: rent for ~70% of total carrying cost, invest difference + down payment at 7%
+    const altMonthly = s.totalMonthly * 0.7;
+    const monthlyDiff = s.totalMonthly - altMonthly;
+    const investedDownFV = s.downPayment * Math.pow(1.07, 10);
+    const investedDiffFV = monthlyDiff > 0 ? fvOfSavings(monthlyDiff, 0.07, 10) : 0;
+    const altWealth = investedDownFV + investedDiffFV;
+
+    const out = [];
+    out.push(`<p>In <span class="num">10 years</span>, assuming 3% home appreciation, this house could be worth <span class="num">${fmt(s.price * Math.pow(1 + apprRate, 10))}</span>. Your equity — down payment, principal paid down, and appreciation — would be roughly <span class="num">${fmt(totalEquity)}</span>.</p>`);
+    out.push(`<p>The trade-off: if you'd rented something cheaper and invested the difference at 7%, you'd have roughly <span class="num">${fmt(altWealth)}</span> in liquid assets.</p>`);
+    if (totalEquity > altWealth) {
+      out.push(`<p>Buying wins on paper here — by about <span class="num">${fmt(totalEquity - altWealth)}</span>. But that "win" is illiquid. You can't eat equity.</p>`);
+    } else {
+      out.push(`<p>Renting and investing wins on paper — by about <span class="num">${fmt(altWealth - totalEquity)}</span>. Buy this house for the life it gives you, not the math.</p>`);
+    }
+    return out.join('');
+  }
+
+  function statStrip(s) {
+    const cashClass = s.remainingAfter < 0 ? 'bad' : s.remainingAfter < 500 ? 'warn' : '';
+    const savingsDelta = s.savingsImpact > 0 ? '−' + fmt(s.savingsImpact).replace('-','') : fmt(0);
+    const savingsClass = s.savingsImpact > 0 ? 'warn' : '';
+    return `
+      <div class="stat">
+        <div class="stat-label">Monthly cost</div>
+        <div class="stat-value">${fmt(s.totalMonthly)}</div>
+        <div class="stat-sub">${fmtPct(s.frontDTI)} of gross income</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Cash left / mo</div>
+        <div class="stat-value ${cashClass}">${fmt(s.remainingAfter)}</div>
+        <div class="stat-sub">after housing, life, debts</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Cash after closing</div>
+        <div class="stat-value ${s.cashAfterDown < 0 ? 'bad' : ''}">${fmt(s.cashAfterDown)}</div>
+        <div class="stat-sub">${s.emergencyMonths.toFixed(1)} months of expenses</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Savings impact</div>
+        <div class="stat-value ${savingsClass}">${savingsDelta}</div>
+        <div class="stat-sub">vs. what you save now</div>
+      </div>
+    `;
+  }
+
+  function renderScenarios(target, conservative, stretch, recommendedKey) {
+    const items = [
+      { key: 'conservative', name: 'Conservative', s: conservative, sub: '−15% on price' },
+      { key: 'target',       name: 'This house',   s: target,       sub: 'as entered' },
+      { key: 'stretch',      name: 'Stretch',      s: stretch,      sub: '+15% on price' }
+    ];
+    const verdictWord = (r) => r === 'green' ? 'Affordable' : r === 'yellow' ? 'Tight' : "Don't";
+    return items.map(it => `
+      <div class="scenario ${recommendedKey === it.key ? 'recommended' : ''}">
+        <div class="scenario-head">
+          <span class="scenario-name">${it.name} <span style="color:var(--ink-mute);font-weight:400">· ${it.sub}</span></span>
+          <span class="scenario-price">${fmt(it.s.price)}</span>
+        </div>
+        <div class="scenario-meta">
+          <span><span class="dot ${it.s.risk}"></span>${verdictWord(it.s.risk)}</span>
+          <span>${fmt(it.s.totalMonthly)}/mo</span>
+          <span>${fmtPct(it.s.frontDTI)} of income</span>
+          <span>${it.s.emergencyMonths.toFixed(1)} mo cushion</span>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // ---------- chips ----------
+  const chipsEl = $('chips');
+  const activeChips = new Set();
+  chipsEl.addEventListener('click', (e) => {
+    const btn = e.target.closest('.chip');
+    if (!btn) return;
+    const key = btn.dataset.chip;
+    if (activeChips.has(key)) {
+      activeChips.delete(key);
+      btn.setAttribute('aria-pressed', 'false');
+    } else {
+      activeChips.add(key);
+      btn.setAttribute('aria-pressed', 'true');
+    }
+  });
+
+  // ---------- advisor blurb (live update on dropdown change) ----------
+  const advisorSelect = $('advisorStyle');
+  const advisorBlurb = $('advisorBlurb');
+  function updateAdvisorBlurb() {
+    const a = getAdvisor(advisorSelect.value);
+    advisorBlurb.textContent = a.blurb;
+  }
+  advisorSelect.addEventListener('change', updateAdvisorBlurb);
+  updateAdvisorBlurb();
+
+  // ---------- main flow ----------
+  function readInputs() {
+    return {
+      grossMonthly: num('grossMonthly'),
+      expenses: num('expenses'),
+      debts: num('debts'),
+      liquidCash: num('liquidCash'),
+      monthlySavings: num('monthlySavings'),
+      homePrice: num('homePrice'),
+      downPayment: num('downPayment'),
+      rate: parseFloat($('rate').value) || 6.75,
+      propTax: parseFloat($('propTax').value) || 1.1,
+      insurance: num('insurance') || 1500,
+      hoa: num('hoa'),
+      term: parseFloat($('term').value) || 30,
+      context: $('context').value.trim(),
+      chips: Array.from(activeChips),
+      advisor: advisorSelect.value || 'balanced'
+    };
+  }
+
+  function render() {
+    const inputs = readInputs();
+    if (!inputs.grossMonthly || !inputs.homePrice || !inputs.downPayment) {
+      toast('Add income, home price, and down payment.');
+      return false;
+    }
+
+    const ctx = new Set(inputs.chips);
+    const advisor = getAdvisor(inputs.advisor);
+    const target = computeScenario(inputs, 1);
+    const conservative = computeScenario(inputs, 0.85);
+    const stretch = computeScenario(inputs, 1.15);
+    const recKey = advisor.pickRecommendation(target, conservative, stretch);
+
+    const verdictEl = $('verdict');
+    verdictEl.classList.remove('green','yellow','red');
+    verdictEl.classList.add(target.risk);
+
+    const pillText = target.risk === 'green' ? 'Yes' : target.risk === 'yellow' ? 'Caution' : 'No';
+    $('verdictVoice').textContent = advisor.label;
+    $('verdictHeadline').innerHTML = `<span class="pill">${pillText}</span> ${advisor.headline(target, ctx, inputs)}`;
+    $('verdictBody').textContent = advisor.body(target, ctx, inputs);
+    $('statStrip').innerHTML = statStrip(target);
+
+    $('lifeBody').innerHTML = advisor.life(target, ctx, inputs);
+    $('costBody').innerHTML = advisor.cost(target, inputs);
+    $('breaksBody').innerHTML = advisor.breaks(target, ctx, inputs);
+    $('longBody').innerHTML = longText(target, inputs);
+
+    $('scenarioGrid').innerHTML = renderScenarios(target, conservative, stretch, recKey);
+
+    // reset feedback in case user re-runs
+    $('feedbackPrompt').textContent = 'Was this helpful?';
+    $('feedbackPrompt').classList.remove('thanks');
+    $('feedbackButtons').style.display = '';
+
+    $('results').hidden = false;
+    requestAnimationFrame(() => {
+      $('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    return { inputs, target, conservative, stretch };
+  }
+
+  // ---------- form submission ----------
+  $('form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const result = render();
+    if (result) {
+      const encoded = encodeState(result.inputs);
+      history.replaceState(null, '', '#' + encoded);
+    }
+  });
+
+  // re-render automatically when advisor changes after a result is showing
+  advisorSelect.addEventListener('change', () => {
+    if (!$('results').hidden) {
+      render();
+      const inputs = readInputs();
+      const encoded = encodeState(inputs);
+      history.replaceState(null, '', '#' + encoded);
+    }
+  });
+
+  // ---------- share / copy ----------
+  function encodeState(inputs) {
+    try {
+      return btoa(unescape(encodeURIComponent(JSON.stringify(inputs))));
+    } catch { return ''; }
+  }
+  function decodeState(s) {
+    try {
+      return JSON.parse(decodeURIComponent(escape(atob(s))));
+    } catch { return null; }
+  }
+
+  function toast(msg) {
+    const t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => t.classList.remove('show'), 1800);
+  }
+
+  $('shareBtn').addEventListener('click', async () => {
+    const inputs = readInputs();
+    const url = location.origin + location.pathname + '#' + encodeState(inputs);
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: 'Frankly', text: "Frankly's take on this house", url });
+      } else {
+        await navigator.clipboard.writeText(url);
+        toast('Link copied');
+      }
+    } catch (_) { /* user canceled share */ }
+  });
+
+  $('copyBtn').addEventListener('click', async () => {
+    const headline = $('verdictHeadline').innerText;
+    const body = $('verdictBody').innerText;
+    const cards = ['cardLife','cardCost','cardBreaks','cardLong']
+      .map(id => $(id).innerText).join('\n\n');
+    const voice = $('verdictVoice').innerText;
+    const text = `Frankly's take${voice ? ' — ' + voice : ''}\n\n${headline}\n\n${body}\n\n${cards}\n\n— frankly`;
+    try {
+      await navigator.clipboard.writeText(text);
+      toast('Copied to clipboard');
+    } catch {
+      toast('Copy failed');
+    }
+  });
+
+  // ---------- feedback ----------
+  document.querySelectorAll('[data-fb]').forEach(b => {
+    b.addEventListener('click', () => {
+      const v = b.dataset.fb;
+      $('feedbackPrompt').textContent = v === 'yes' ? 'Glad it helped.' : "Noted. We'll get sharper.";
+      $('feedbackPrompt').classList.add('thanks');
+      $('feedbackButtons').style.display = 'none';
+    });
+  });
+
+  // ---------- restore from URL ----------
+  function restore() {
+    const hash = location.hash.replace(/^#/, '');
+    if (!hash) return;
+    const data = decodeState(hash);
+    if (!data) return;
+    const setIf = (id, v) => { if (v != null && v !== '') $(id).value = v; };
+    setIf('grossMonthly', data.grossMonthly);
+    setIf('expenses', data.expenses);
+    setIf('debts', data.debts);
+    setIf('liquidCash', data.liquidCash);
+    setIf('monthlySavings', data.monthlySavings);
+    setIf('homePrice', data.homePrice);
+    setIf('downPayment', data.downPayment);
+    setIf('rate', data.rate);
+    setIf('propTax', data.propTax);
+    setIf('insurance', data.insurance);
+    setIf('hoa', data.hoa);
+    setIf('term', data.term);
+    setIf('context', data.context);
+    if (data.advisor && ADVISORS[data.advisor]) {
+      advisorSelect.value = data.advisor;
+      updateAdvisorBlurb();
+    }
+    if (data.propTax || data.insurance || data.hoa) {
+      const det = document.querySelector('details.advanced');
+      if (det) det.open = true;
+    }
+    (data.chips || []).forEach(c => {
+      const btn = chipsEl.querySelector(`[data-chip="${c}"]`);
+      if (btn) {
+        activeChips.add(c);
+        btn.setAttribute('aria-pressed', 'true');
+      }
+    });
+    if (data.grossMonthly && data.homePrice) render();
+  }
+  restore();
+})();
+</script>
+</body>
+</html>
